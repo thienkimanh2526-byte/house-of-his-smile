@@ -1,0 +1,71 @@
+name: Build, test and publish
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages-publish
+  cancel-in-progress: false
+jobs:
+  build:
+    name: Build and test (read-only, no stored token)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      ci_outcome: ${{ steps.ci.outcome }}
+    steps:
+      - name: Checkout without persisted credentials
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install, type-check, test, build and write public report
+        id: ci
+        continue-on-error: true
+        run: node scripts/ci.mjs
+      - name: Hand build output to the publish job
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-output
+          path: build-output
+          if-no-files-found: warn
+          retention-days: 1
+      - name: Mark build as failed
+        if: ${{ steps.ci.outcome != 'success' }}
+        run: |
+          echo "Build failed. Public report: /report/ on the Pages site. The previous game is kept."
+          exit 1
+  publish:
+    name: Publish to gh-pages (no npm, no build code)
+    needs: build
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Receive build output
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: build-output
+          path: build-output
+      - name: Publish (game replaced only if the build passed)
+        env:
+          CI_OUTCOME: ${{ needs.build.outputs.ci_outcome }}
+          BUILD_OUTPUT_DIR: build-output
+        run: node scripts/publish-pages.mjs
