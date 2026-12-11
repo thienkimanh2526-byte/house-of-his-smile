@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "commit": "df3cc0d",
+  "runNumber": "2",
+  "finishedAt": "2026-12-11T16:03:36.722Z",
+  "lockfile": "generated",
+  "warnings": [
+    "Kho chưa có package-lock.json. Tệp đã được tạo trên máy chủ GitHub — tải ./package-lock.json, xem lại, lưu vào game\\ và tải lên thư mục gốc của kho. Các lần dựng sau sẽ dùng npm ci với tệp đã cam kết."
+  ],
+  "steps": [
+    {
+      "id": "lockfile",
+      "label": "0. Tạo package-lock.json trên máy chủ GitHub (không chạy script)",
+      "status": "passed",
+      "durationMs": 10612,
+      "excerpt": ""
+    },
+    {
+      "id": "install",
+      "label": "1. Cài đặt gói theo lockfile (npm ci)",
+      "status": "passed",
+      "durationMs": 2953,
+      "excerpt": ""
+    },
+    {
+      "id": "typecheck",
+      "label": "2. Kiểm tra kiểu TypeScript (tsc)",
+      "status": "passed",
+      "durationMs": 1237,
+      "excerpt": ""
+    },
+    {
+      "id": "test",
+      "label": "3. Kiểm thử tự động (vitest)",
+      "status": "passed",
+      "durationMs": 698,
+      "excerpt": "RUN  v2.1.8 .\n\n ✓ tests/scenarios.test.ts (2 tests) 2ms\n\n Test Files  1 passed (1)\n      Tests  2 passed (2)\n   Start at  16:03:31\n   Duration  381ms (transform 39ms, setup 0ms, collect 40ms, tests 2ms, environment 0ms, prepare 129ms)"
+    },
+    {
+      "id": "build",
+      "label": "4. Đóng gói sản phẩm (vite build)",
+      "status": "passed",
+      "durationMs": 4783,
+      "excerpt": ""
+    }
+  ]
+}

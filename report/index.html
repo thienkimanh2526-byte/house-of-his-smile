@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Build Report — The House of His Smile</title>
+  <style>
+    body { margin: 0; padding: 24px; background: #07060a; color: #e8e0d8; font-family: system-ui, -apple-system, sans-serif; line-height: 1.5; }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    header { background: #15121a; border: 1px solid #2a1838; border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+    h1 { margin: 0 0 8px; font-size: 20px; font-weight: 600; }
+    .notice { font-size: 13px; color: #e8b86a; margin: 8px 0 0; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: #8f8796; margin-top: 10px; }
+    .warn-box { background: #261b12; border: 1px solid #e8b86a; border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; font-size: 13px; color: #f3d7a2; }
+    .warn-box p { margin: 4px 0; }
+    .step { background: #15121a; border: 1px solid #2a1838; border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
+    .step-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .meta { display: flex; align-items: center; gap: 10px; font-size: 12px; color: #8f8796; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .badge.pass { background: #163322; color: #7ee2a8; border: 1px solid #2a6642; }
+    .badge.fail { background: #3f1420; color: #f59aa9; border: 1px solid #7a2236; }
+    .badge.skip { background: #22202a; color: #8f8796; border: 1px solid #3c384a; }
+    .log { margin: 12px 0 0; padding: 12px; background: #07060a; border: 1px solid #2a1838; border-radius: 8px; overflow-x: auto; font-size: 12px; color: #e8e0d8; white-space: pre-wrap; word-break: break-word; }
+    footer { margin-top: 18px; font-size: 13px; color: #8f8796; }
+    a { color: #e8b86a; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="step-head">
+        <h1>Báo cáo dựng tự động / Public Build Report</h1>
+        <span class="badge pass">THÀNH CÔNG / PASSED</span>
+      </div>
+      <div class="meta-row">
+        <span>Commit: <code>df3cc0d</code></span>
+        <span>Run: #2</span>
+        <span>Lockfile: Tạo tạm trên GitHub (chưa có trong kho)</span>
+        <span>Finished: 2026-12-11T16:03:36.722Z</span>
+      </div>
+      <p class="notice">Trang này công khai — không chứa thông tin nhạy cảm / This page is public and contains no sensitive information.</p>
+    </header>
+    <div class="warn-box"><p>Kho chưa có package-lock.json. Tệp đã được tạo trên máy chủ GitHub — tải ./package-lock.json, xem lại, lưu vào game\ và tải lên thư mục gốc của kho. Các lần dựng sau sẽ dùng npm ci với tệp đã cam kết.</p><p><a href="./package-lock.json" download="package-lock.json">Tải về package-lock.json</a></p></div>
+    
+        <section class="step">
+          <div class="step-head">
+            <strong>0. Tạo package-lock.json trên máy chủ GitHub (không chạy script)</strong>
+            <span class="meta">
+              <span class="badge pass">PASSED</span>
+              <span>10612 ms</span>
+            </span>
+          </div>
+          
+        </section>
+
+        <section class="step">
+          <div class="step-head">
+            <strong>1. Cài đặt gói theo lockfile (npm ci)</strong>
+            <span class="meta">
+              <span class="badge pass">PASSED</span>
+              <span>2953 ms</span>
+            </span>
+          </div>
+          
+        </section>
+
+        <section class="step">
+          <div class="step-head">
+            <strong>2. Kiểm tra kiểu TypeScript (tsc)</strong>
+            <span class="meta">
+              <span class="badge pass">PASSED</span>
+              <span>1237 ms</span>
+            </span>
+          </div>
+          
+        </section>
+
+        <section class="step">
+          <div class="step-head">
+            <strong>3. Kiểm thử tự động (vitest)</strong>
+            <span class="meta">
+              <span class="badge pass">PASSED</span>
+              <span>698 ms</span>
+            </span>
+          </div>
+          <pre class="log">RUN  v2.1.8 .
+
+ ✓ tests/scenarios.test.ts (2 tests) 2ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  16:03:31
+   Duration  381ms (transform 39ms, setup 0ms, collect 40ms, tests 2ms, environment 0ms, prepare 129ms)</pre>
+        </section>
+
+        <section class="step">
+          <div class="step-head">
+            <strong>4. Đóng gói sản phẩm (vite build)</strong>
+            <span class="meta">
+              <span class="badge pass">PASSED</span>
+              <span>4783 ms</span>
+            </span>
+          </div>
+          
+        </section>
+    <footer>
+      <a href="../">Quay lại trò chơi / Back to game</a> · <a href="./status.json">status.json</a>
+    </footer>
+  </div>
+</body>
+</html>
